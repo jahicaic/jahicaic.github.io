@@ -1,0 +1,36 @@
+.m-matematiques{--m-clar:#BFDFFF;--m-suau:#E8F3FF;--m-fort:#b12242}
+.m-biologia{--m-clar:#C4EFD6;--m-suau:#EBFAF1;--m-fort:#0B7347}
+.m-socials{--m-clar:#FFD7BF;--m-suau:#FFF1E8;--m-fort:#0a6784}
+.m-catala{--m-clar:#E0D2FF;--m-suau:#F5EFFF;--m-fort:#A3126F}
+.m-castella{--m-clar:#FFD3DE;--m-suau:#FFF0F4;--m-fort:#1D4ED8}
+.m-angles{--m-clar:#C6F1F3;--m-suau:#EBFCFD;--m-fort:#6D28D9}
+.m-tecnologia{--m-clar:#FFE49A;--m-suau:#FFF6D8;--m-fort:#ad3c09}
+.m-musica{--m-clar:#FFDDB0;--m-suau:#FFF3E0;--m-fort:#7E22CE}
+.m-educacio-fisica{--m-clar:#FFD3C2;--m-suau:#FFF0EA;--m-fort:#ae3514}
+.m-visual{--m-clar:#E3D4FF;--m-suau:#F6F0FF;--m-fort:#6D28D9}
+.m-fisica-quimica{--m-clar:#BFE3FF;--m-suau:#EAF6FF;--m-fort:#0B5FA5}
+.m-marca{--m-clar:#C4EEE8;--m-suau:#E8F9F6;--m-fort:#0B6A6B}
+:root[data-tema=fosc] .m-matematiques{--m-clar:#203d5b;--m-suau:#1b3147;--m-fort:#dda0ad}
+:root[data-tema=fosc] .m-biologia{--m-clar:#205b38;--m-suau:#1b3f37;--m-fort:#b3d3c6}
+:root[data-tema=fosc] .m-socials{--m-clar:#5b3620;--m-suau:#362e2c;--m-fort:#8cb7c5}
+:root[data-tema=fosc] .m-catala{--m-clar:#32205b;--m-suau:#232447;--m-fort:#cf86b6}
+:root[data-tema=fosc] .m-castella{--m-clar:#5b202f;--m-suau:#362433;--m-fort:#8ba4eb}
+:root[data-tema=fosc] .m-angles{--m-clar:#20585b;--m-suau:#1b3e47;--m-fort:#d6c1f4}
+:root[data-tema=fosc] .m-tecnologia{--m-clar:#5b4b20;--m-suau:#36382c;--m-fort:#e4bdac}
+:root[data-tema=fosc] .m-musica{--m-clar:#5b4120;--m-suau:#36332c;--m-fort:#cfafee}
+:root[data-tema=fosc] .m-educacio-fisica{--m-clar:#5b3020;--m-suau:#362c2c;--m-fort:#d9a190}
+:root[data-tema=fosc] .m-visual{--m-clar:#34205b;--m-suau:#242447;--m-fort:#ae86ea}
+:root[data-tema=fosc] .m-fisica-quimica{--m-clar:#20415b;--m-suau:#1b3347;--m-fort:#8cb4d5}
+:root[data-tema=fosc] .m-marca{--m-clar:#205b52;--m-suau:#1b3f43;--m-fort:#b3d1d1}
+@media (prefers-color-scheme:dark){:root:not([data-tema=clar]) .m-matematiques{--m-clar:#203d5b;--m-suau:#1b3147;--m-fort:#dda0ad}
+:root:not([data-tema=clar]) .m-biologia{--m-clar:#205b38;--m-suau:#1b3f37;--m-fort:#b3d3c6}
+:root:not([data-tema=clar]) .m-socials{--m-clar:#5b3620;--m-suau:#362e2c;--m-fort:#8cb7c5}
+:root:not([data-tema=clar]) .m-catala{--m-clar:#32205b;--m-suau:#232447;--m-fort:#cf86b6}
+:root:not([data-tema=clar]) .m-castella{--m-clar:#5b202f;--m-suau:#362433;--m-fort:#8ba4eb}
+:root:not([data-tema=clar]) .m-angles{--m-clar:#20585b;--m-suau:#1b3e47;--m-fort:#d6c1f4}
+:root:not([data-tema=clar]) .m-tecnologia{--m-clar:#5b4b20;--m-suau:#36382c;--m-fort:#e4bdac}
+:root:not([data-tema=clar]) .m-musica{--m-clar:#5b4120;--m-suau:#36332c;--m-fort:#cfafee}
+:root:not([data-tema=clar]) .m-educacio-fisica{--m-clar:#5b3020;--m-suau:#362c2c;--m-fort:#d9a190}
+:root:not([data-tema=clar]) .m-visual{--m-clar:#34205b;--m-suau:#242447;--m-fort:#ae86ea}
+:root:not([data-tema=clar]) .m-fisica-quimica{--m-clar:#20415b;--m-suau:#1b3347;--m-fort:#8cb4d5}
+:root:not([data-tema=clar]) .m-marca{--m-clar:#205b52;--m-suau:#1b3f43;--m-fort:#b3d1d1}}

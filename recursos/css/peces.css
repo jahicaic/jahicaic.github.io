@@ -1,0 +1,47 @@
+/* Peces comunes a la web i als fulls d'imprimir */
+@font-face{font-family:Lexend;src:url(../fonts/Lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.12;font-size:.92em;margin:0 .15em;text-align:center}
+.frac>span:first-child{border-bottom:.09em solid currentColor;padding:0 .22em .08em}
+.frac>span:last-child{padding:.08em .22em 0}
+.frac .barra{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Fracció amb un buit: la ratlla de la fracció fa tota l'amplada i el buit és una casella (si no, semblen dues ratlles) */
+.frac>span:first-child,.frac>span:last-child{align-self:stretch}
+.frac .buit{min-width:1.9em;height:1.35em;border:.09em solid currentColor;border-radius:.2em;margin:.12em 0}
+sup,sub{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.52em}sub{bottom:-.22em}
+.buit{display:inline-block;min-width:4.2em;border-bottom:.1em solid currentColor;height:1.05em;vertical-align:baseline;margin:0 .12em;position:relative}
+.dibuix{margin:.9em 0}
+.dibuix>div{width:100%}
+.dibuix>div>svg{display:block;width:100%;height:auto}
+.dibuix svg text{font-family:Lexend,Verdana,Arial,sans-serif}
+.caselles{list-style:none;margin:.5em 0;padding:0}
+.caselles li{display:flex;gap:.6em;align-items:baseline;padding:.2em 0}
+.caselles.juntes{display:flex;flex-wrap:wrap;gap:.2em 1.8em}
+.casella{flex:none;width:1em;height:1em;border:.12em solid currentColor;border-radius:.2em;transform:translateY(.14em)}
+.relaciona{display:grid;grid-template-columns:fit-content(44%) minmax(0,1fr);gap:0 clamp(1.8em,12%,6em);margin:.6em 0}
+.relaciona ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;gap:.35em}
+.relaciona span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.relaciona li{min-width:0;display:flex;align-items:center;gap:.6em;line-height:1.4}
+.relaciona ul:first-child li{justify-content:space-between}
+.relaciona i{flex:none;width:.6em;height:.6em;border-radius:50%;background:currentColor}
+.taula{overflow-x:auto;margin:.6em 0}
+.taula table{border-collapse:collapse;width:100%}
+.taula th,.taula td{border:.09em solid var(--ratlla-taula,#444);padding:.45em .65em;text-align:left;vertical-align:middle}
+.taula th{font-weight:700}
+.taula .buida{min-width:6.5em;height:2.4em}
+.taula.estreta th,.taula.estreta td{padding:.4em .35em;text-align:center}
+.taula.estreta .buida{min-width:2.6em}
+/* Esquema: nucli al mig i branques a banda i banda; els fils els dibuixa esquema.js */
+.esquema{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 3.2em}
+.esquema .fils{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.esquema .fils path{fill:none;stroke:var(--fil,#333);stroke-width:var(--fil-gruix,3px);stroke-linecap:round}
+.esquema .nucli{position:relative;grid-column:2;grid-row:1;margin:0;max-width:11em;text-align:center;font-weight:800;font-size:1.22em;line-height:1.25;padding:.75em .95em;border-radius:1.4em}
+.esquema .costat{position:relative;grid-row:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:1.3em;height:100%}
+.esquema .dre{grid-column:3}.esquema .esq{grid-column:1}
+.esquema .branca{padding:.7em .95em;border-radius:.95em}
+.esquema .branca h3{margin:0 0 .3em;font-size:1.05em;line-height:1.3}
+.esquema .branca ul{margin:0;padding:0;list-style:none}
+.esquema .branca li{padding:.16em 0 .16em 1em;position:relative;line-height:1.45}
+.esquema .branca li::before{content:"";position:absolute;left:0;top:.72em;width:.45em;height:.13em;background:currentColor;border-radius:1em}

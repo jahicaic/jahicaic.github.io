@@ -1,0 +1,3 @@
+# Encara no és pública (config.json: indexable)
+User-agent: *
+Disallow: /
