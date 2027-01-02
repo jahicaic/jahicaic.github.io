@@ -27,9 +27,14 @@
       a.appendChild(b); a.appendChild(s); li.appendChild(a); llista.appendChild(li);
     });
   }
-  var q = new URLSearchParams(location.search).get("q");
-  if (q) quadre.value = q;
+  // «#q=» no surt de l'aparell; «?q=» només hi és pels enllaços vells
+  function adreca() {
+    var q = new URLSearchParams(location.hash.slice(1)).get("q") || new URLSearchParams(location.search).get("q");
+    if (q) quadre.value = q;
+    busca();
+  }
+  window.addEventListener("hashchange", adreca);
   quadre.addEventListener("input", busca);
   quadre.form.addEventListener("submit", function (e) { e.preventDefault(); busca(); });
-  busca();
+  adreca();
 })();

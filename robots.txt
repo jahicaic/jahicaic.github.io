@@ -1,3 +1,4 @@
-# Encara no és pública (config.json: indexable)
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://jahicaic.cat/sitemap.xml
