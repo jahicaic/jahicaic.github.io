@@ -1,10 +1,10 @@
-/* Es carrega al cap de la pàgina, abans de pintar: colors i mida de lletra triats en aquesta pestanya. */
+/* Es carrega al cap de la pàgina, abans de pintar: colors, mida i tipus de lletra triats en aquesta pestanya. */
 (function () {
   "use strict";
   var CLAU = "jhc-lectura", R = document.documentElement, P = {};
   try { P = JSON.parse(sessionStorage.getItem(CLAU)) || {}; } catch (e) { /* sense memòria també funciona */ }
   function aplica() {
-    ["tema", "mida", "espai"].forEach(function (k) {
+    ["tema", "mida", "espai", "lletra"].forEach(function (k) {
       if (P[k] && P[k] !== "0") R.setAttribute("data-" + k, P[k]); else R.removeAttribute("data-" + k);
     });
   }

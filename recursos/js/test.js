@@ -4,7 +4,7 @@
   "use strict";
   var D = JSON.parse(document.getElementById("dades").textContent), T = D.t, L = "ABCD";
   var casa = document.getElementById("prova"), CLAU = "jhc-test-" + D.id;
-  var perId = {}, vistes = {}, cua = [], i = 0, mal = [], pendents = [], total = 0, contestada = false;
+  var perId = {}, vistes = {}, cua = [], i = 0, mal = [], pendents = [], total = 0, contestada = false, triada = {};
   function afegeix(qs) { qs.forEach(function (q) { perId[q.id] = q; }); }
   function existeix(x) { return !!perId[x]; }
   afegeix(D.q);
@@ -99,6 +99,7 @@
     if (contestada) return;
     contestada = true;
     var q = perId[cua[i]], be = k === q.r;
+    triada[q.id] = k;
     var treu = function (x) { return x !== q.id; };
     mal = mal.filter(treu); pendents = pendents.filter(treu);      // si l'ha encertada, ja no cal repassar-la
     if (!be) { mal.push(q.id); pendents.push(q.id); }
@@ -106,14 +107,14 @@
     casa.querySelectorAll(".opcio").forEach(function (b) {
       var j = +b.dataset.k;
       b.setAttribute("aria-disabled", "true");
-      if (j === q.r) { b.classList.add("bona"); b.insertAdjacentHTML("beforeend", '<span class="nota">' + T.aquesta + "</span>"); }
-      else if (j === k) { b.classList.add("meva"); b.insertAdjacentHTML("beforeend", '<span class="nota">' + T.teva + "</span>"); }
+      if (j === q.r) { b.classList.add("bona"); b.insertAdjacentHTML("beforeend", '<span class="nota">' + VIST + T.bona + "</span>"); }
+      else if (j === k) { b.classList.add("meva"); b.insertAdjacentHTML("beforeend", '<span class="nota">' + CREU + T.teva + "</span>"); }
     });
     var seg = el("button", { type: "button", class: "boto", id: "seguent", onclick: seguent }, i + 1 < total ? T.seguent : T.acaba);
     var tr = [{ t: be ? "" : q.o[q.r].v + ". ", l: q.o[q.r].l }, { t: q.ev, l: q.el }].filter(function (x) { return x.t; });
     var e = casa.querySelector("#explica");
     e.appendChild(el("div", { class: "explica " + (be ? "be" : "encara") }, [
-      "<h3>" + (be ? T.be : T.encara) + "</h3>" + (be ? "" : '<p class="sr">' + T.era + " " + q.o[q.r].h + "</p>") + "<p>" + q.e + "</p>", botoVeu(tr)]));
+      "<h3>" + (be ? VIST + T.be : CREU + T.encara) + "</h3>" + (be ? "" : '<p class="sr">' + T.era + " " + q.o[q.r].h + "</p>") + "<p>" + q.e + "</p>", botoVeu(tr)]));
     e.parentNode.insertBefore(el("div", { class: "botons" }, seg), e.nextSibling);
     seg.focus({ preventScroll: true });
     var r = seg.getBoundingClientRect();
@@ -121,7 +122,7 @@
   }
   function seguent() { i++; if (i < total) pregunta(); else final(); }
 
-  /* ---- final ---- */
+  /* ---- final: tot a la vista, sense haver d'obrir res ---- */
   function final() {
     document.body.classList.remove("en-test");
     var saps = total - mal.length, tot = !mal.length;
@@ -132,12 +133,22 @@
     mostra(el("div", { class: "final" }, [
       '<img class="mascota" src="' + D.mascota + '" alt="" width="225" height="240">',
       '<h2 tabindex="-1">' + (tot ? T.fet : plural(saps, T.saps1, saps ? T.saps : T.saps0)) + "</h2>",
-      '<p class="gran">' + (tot ? T.fet2 : plural(mal.length, T.queda1, T.queden)) + "</p>", b,
-      tot ? null : '<details class="mostra repas-mostra"><summary>' + T.mira + '</summary><ul class="repas">' + mal.map(function (x) {
-        var q = perId[x];
-        return '<li><b lang="' + q.l + '">' + q.p + '</b><p><strong lang="' + q.o[q.r].l + '">' + q.o[q.r].h + "</strong></p><p>" + q.e + "</p></li>";
-      }).join("") + "</ul></details>"]));
+      '<p class="gran">' + (tot ? T.fet2 : plural(mal.length, T.queda1, T.queden).replace("Torna-hi", '<span class="junt">Torna-hi</span>')) + "</p>", b,
+      llista(mal, T.dolentes, falla), llista(cua.filter(function (x) { return mal.indexOf(x) < 0; }), T.bones, encert)]));
   }
+  /* Tot obert: el que ha contestat (en gris, amb una X al costat, mai ratllat), la bona i per què */
+  function llista(ids, titol, fes) {
+    return ids.length ? '<section class="resultat-test"><h3>' + titol.replace("#", ids.length) + '</h3><ul class="repas">' + ids.map(function (x) { return fes(perId[x]); }).join("") + "</ul></section>" : null;
+  }
+  var CREU = '<svg class="signe" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>', VIST = '<svg class="signe" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+  function cap(q) {
+    return (q.m ? '<p class="dequin">' + q.m + "</p>" : "") + (q.x ? '<div class="lectura" lang="' + q.x.l + '">' + q.x.h + "</div>" : "") + '<p class="p-repas" lang="' + q.l + '">' + q.p + "</p>" + (q.s || "");
+  }
+  function linia(classe, signe, nom, o) { return '<p class="linia ' + classe + '">' + signe + "<span><small>" + nom + '</small> <span class="r" lang="' + o.l + '">' + o.h + "</span></span></p>"; }
+  function falla(q) {
+    return '<li class="fallada">' + cap(q) + linia("seva", CREU, T.has, q.o[triada[q.id]]) + linia("bona", VIST, T.bona, q.o[q.r]) + '<p class="perque" lang="' + q.el + '"><b lang="' + document.documentElement.lang + '">' + T.perque + ".</b> " + q.e + "</p></li>";
+  }
+  function encert(q) { return '<li class="encertada">' + cap(q) + linia("bona", VIST, T.has, q.o[q.r]) + "</li>"; }
 
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.altKey || e.metaKey || contestada || !casa.querySelector(".pregunta")) return;

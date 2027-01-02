@@ -24,7 +24,8 @@
     r.forEach(function (x) {
       var li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("b"), s = document.createElement("small");
       li.className = "m-" + x[1].c; a.href = x[1].u; b.textContent = x[1].t; s.textContent = x[1].m + " · " + x[1].d;
-      a.appendChild(b); a.appendChild(s); li.appendChild(a); llista.appendChild(li);
+      var d = document.createElement("span"); d.appendChild(b); d.appendChild(s); a.appendChild(d);
+      a.insertAdjacentHTML("beforeend", '<span class="entra"><span>Entra</span><svg class="fletxa" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>'); li.appendChild(a); llista.appendChild(li);
     });
   }
   // «#q=» no surt de l'aparell; «?q=» només hi és pels enllaços vells

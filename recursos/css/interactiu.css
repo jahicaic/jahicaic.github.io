@@ -1,0 +1,112 @@
+/* Exercicis i exàmens que es fan a la pantalla (interactiu.js). Fa servir les peces de nou.css. */
+@media screen{.orig-i{display:none!important}}
+.com-es-fa{margin:.3rem 0 1rem;border-left:7px solid var(--t2);padding:.1rem 0 .1rem 1rem}
+.com-es-fa summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:700;color:var(--marca)}
+.com-es-fa:not([open]){border-left-color:transparent;padding-left:0;margin:0 0 .3rem}
+.com-es-fa ul{list-style:none;margin:0;padding:0 0 .5rem;display:grid;gap:.9rem}
+.com-es-fa li>span{display:block}
+.ex-i{margin-top:.4rem;line-height:2}
+.ex-i small{color:var(--tinta2);font-size:.88em;margin-right:.5em}
+.mostra-cas{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-width:2.1em;padding:0 .45em;line-height:1.7;font-weight:700;border:2px solid var(--vora);border-radius:9px;background:var(--paper)}
+.mostra-cas.on{background:var(--groc);color:#241539;border-color:var(--linia)}
+.mostra-cas i{font-style:normal;display:inline-grid;place-items:center;width:1.4em;height:1.4em;line-height:1;border-radius:50%;background:var(--groc);color:#241539;font-size:.8em}
+.frac .mostra-cas{line-height:1.35;min-width:1.7em}
+.ratlla-mostra{display:inline-block;width:2.4em;height:4px;background:var(--tinta);vertical-align:middle}
+
+.buits-i{margin:.5rem 0 .6rem;line-height:3.1}
+.text+.buits-i{margin-top:0}
+.cas{display:inline-flex;align-items:center;gap:.3rem;vertical-align:middle;margin:.15rem .2rem;line-height:1.3;max-width:100%}
+.camp{font-family:inherit;font-weight:700;font-size:1em;line-height:1.3;letter-spacing:inherit;color:var(--tinta);background:var(--paper);border:var(--g) solid var(--linia);border-radius:12px;min-height:2.9rem;width:6.2em;max-width:100%;padding:.25em .5em;text-align:center;box-sizing:border-box}
+select.camp{width:auto;min-width:6.5em;text-align:left;cursor:pointer}
+.camp.curt{width:4.2em}.camp.mig{width:9em}.camp.llarg{width:13em;flex:0 1 13em;min-width:0}
+.camp:focus{outline:4px solid var(--marca);outline-offset:2px}
+:root[data-tema=fosc] .camp{border-color:var(--vora)}
+@media (prefers-color-scheme:dark){:root:not([data-tema=clar]) .camp{border-color:var(--vora)}}
+.sep{font-weight:700;white-space:pre}
+.cas-frac{display:inline-grid;grid-template-columns:auto auto;justify-items:center;gap:.28rem .35rem}
+.cas-frac .camp,.cas-frac .barra-i{grid-column:1}
+.barra-i{width:100%;height:3px;border-radius:2px;background:var(--tinta)}
+.cas-frac .senyal{grid-column:2;grid-row:1/4;align-self:center}
+.cas-p{align-items:flex-end;gap:.1rem}
+.camp.expo{width:3.1em;min-height:2.75rem;font-size:max(16px,.86em);margin-bottom:1.5rem}
+.cas-l,.cas-c{flex-wrap:wrap}
+.cas-q{flex-wrap:wrap}
+.cas-q .par{font-size:1.5em;line-height:1}
+.signe-i,.mes-i,.num-i,.tecla-i{font-family:inherit;font-weight:700;font-size:1em;line-height:1;color:var(--tinta);background:var(--t1);border:2px solid var(--linia);border-radius:12px;min-width:2.75rem;min-height:2.75rem;padding:.2em .5em;cursor:pointer}
+.tecla-i,.num-i{background:var(--paper)}
+:root[data-tema=fosc] :is(.signe-i,.mes-i,.num-i,.tecla-i){border-color:var(--vora)}
+@media (prefers-color-scheme:dark){:root:not([data-tema=clar]) :is(.signe-i,.mes-i,.num-i,.tecla-i){border-color:var(--vora)}}
+.num-i[aria-pressed=true]{background:var(--groc);color:#241539;outline:3px solid var(--marca);outline-offset:1px}
+:is(.signe-i,.mes-i,.num-i,.tecla-i):focus-visible{outline:4px solid var(--marca);outline-offset:2px}
+.signe-i:disabled,.mes-i:disabled{display:none}
+.num-i:disabled{cursor:default;opacity:1}
+.tecles-i{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+.cas .senyal{display:inline-flex;align-items:center}
+.cas.be .camp,.cas.be .num-i{background:var(--be);color:var(--be-t);border-color:var(--cuc-fosc);opacity:1}
+.cas.mal .camp,.cas.mal .num-i,.camp.no{background:#e6e4ea;color:#4b4757;border-style:dashed;opacity:1}
+.cas.mal.cas-l .camp:not(.no){background:var(--paper);color:var(--tinta);border-style:solid}
+:root[data-tema=fosc] :is(.cas.mal .camp,.cas.mal .num-i,.camp.no){background:#45415a;color:#e2deec}
+@media (prefers-color-scheme:dark){:root:not([data-tema=clar]) :is(.cas.mal .camp,.cas.mal .num-i,.camp.no){background:#45415a;color:#e2deec}}
+.cas.be .senyal{color:var(--cuc-fosc)}
+:root[data-tema=fosc] .cas.be .senyal{color:var(--be-t)}
+@media (prefers-color-scheme:dark){:root:not([data-tema=clar]) .cas.be .senyal{color:var(--be-t)}}
+.nota-i{margin:.1rem 0 .6rem;color:var(--tinta2)}
+.avis-i{margin:.1rem 0 .7rem;font-weight:700}
+.taula-i td .cas{margin:0}
+.taula-i .camp{width:5.2em}
+.taula-i .camp.curt{width:3.4em}
+.taula-i .camp.expo{width:2.7em}
+.taula-i .camp.mig{width:8em}
+.taula-i select.camp{width:auto;min-width:5.6em}
+.taula-i.estreta .camp{width:3.6em;padding:.2em}
+
+.tria-i{display:grid;gap:.6rem;margin:.5rem 0 1rem}
+.tria-i.juntes{display:flex;flex-wrap:wrap}
+.tria-i.juntes .peca{width:auto;min-width:4rem}
+.tria-i .senyal{display:inline-flex}
+.senyal.punt{width:1.05em;height:1.05em;border-radius:50%;border:.28em solid #241539;background:#fff;flex:none}
+.anell{fill:#fff;fill-opacity:0;stroke:#2b1840;stroke-width:1.6;stroke-dasharray:3 4;cursor:pointer;pointer-events:all}
+.anell:hover{fill:#ffc93c;fill-opacity:.25}
+.anell.triada{fill:#ffc93c;fill-opacity:.35;stroke-width:3.4;stroke-dasharray:none}
+.anell.mal{fill:none;stroke-width:2.4;stroke-dasharray:2 5}
+.anell.be{fill:#8fd63f;fill-opacity:.3}
+.obert-i{margin:.3rem 0 .8rem}
+.que-diu{margin:.6rem 0 .4rem;font-weight:700}
+
+.final-i{margin:1.6rem 0 2rem}
+.repas-i{margin-top:1.4rem;scroll-margin-top:6rem}
+.repas-i h2:focus,.q .enunciat:focus{outline:none}
+.repas-i .gran{margin:.3rem 0 1rem}
+
+.part-repas+.part-repas{margin-top:1rem;padding-top:.9rem;border-top:2px solid var(--vora)}
+.tx-repas{margin:0}
+.repas .linia .r{line-height:1.9}
+.repas .linia .r,.repas .linia .r b{font-weight:600}
+.repas .linia .r .seu{font-weight:800}
+.repas .linia .r u{text-decoration:none}
+.enllac-i{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:.6rem;padding:0;background:none;border:0;color:var(--marca);font-family:inherit;font-weight:700;font-size:1em;line-height:1.3;text-decoration:underline;cursor:pointer}
+.q{scroll-margin-top:6rem}
+@media (max-width:480px){.buits-i{line-height:2.9}.camp.llarg{width:100%;flex:1 1 11em}.cas-e{width:100%}.camp.mig{width:7.6em}}
+@media print{.ii{display:none!important}}
+
+/* Munta el teu examen */
+.altre-n{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.9rem 0 0}
+.altre-n .camp{width:5em}
+.hi-ha{margin:.9rem 0 0;font-weight:700}
+.en-pantalla .ratlles,.en-pantalla .quadricula{display:none}
+.en-pantalla{max-width:46rem}
+.eines-i .avis{margin:1rem 0 1.2rem}
+@media screen{.nomes-paper{display:none!important}}
+/* El text per a lectors de pantalla no ha de sortir de la taula o del dibuix que es mou de costat */
+.taula-i,.amb-interactiu .q .corre,.amb-interactiu .q .taula,.cas,.peca{position:relative}
+.ex-i small{display:block;margin:0}.ex-i>span{display:inline-block}
+/* Al mòbil, el número de la parella va a la vora: així les paraules no es tallen */
+@media (max-width:480px){.uneix.ii .peca .marca-parella{position:absolute;top:50%;margin-top:-.75em;background-clip:padding-box}
+.uneix.ii ul:nth-of-type(1) .marca-parella{right:-.75em}.uneix.ii ul:nth-of-type(2) .marca-parella{left:-.75em}
+.uneix.ii .peca.be .marca-parella,.uneix.ii .peca.mal .marca-parella{background:var(--paper);border:2px solid currentColor}
+.uneix.ii{grid-template-columns:minmax(min-content,1fr) 2.9rem minmax(min-content,1fr)}.uneix.ii .marca-parella:empty{display:none}
+.tria-i.juntes{gap:.45rem}.tria-i.juntes .peca{min-width:3rem}}
+@media (max-width:480px){.uneix.ii ul:nth-of-type(1) .peca{padding-right:1em}.uneix.ii ul:nth-of-type(2) .peca{padding-left:1.05em}
+.uneix.ii.apilada ul:nth-of-type(n) .peca{padding:.45em .7em}.uneix.ii.apilada ul:nth-of-type(n) .peca .marca-parella{position:static;margin:0}}
+.mostra-cas.triat::after{content:"";width:.75em;height:.75em;box-sizing:border-box;border-radius:50%;border:.2em solid #241539;background:#fff;flex:none}
+.repas-i .p-repas .dequin{display:table;background:none;color:inherit;border:2px solid var(--vora);border-radius:999px;padding:.05em .7em;font-weight:700;margin:0 0 .5rem}

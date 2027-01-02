@@ -1,0 +1,139 @@
+/* Model del 2/1: explicació completa, targetes senceres, final del test obert, unir i ordenar. Va després de dibuixat.css. */
+
+/* L'explicació: lletra corrida, com un llibre. Cap quadre al voltant del text. */
+.explicacio{max-width:42rem;font-size:1.06em}
+.explicacio p{margin:0 0 1.05em;line-height:1.75}
+.explicacio .part{scroll-margin-top:7rem}
+.explicacio .part+.part{margin-top:2.6rem}
+.explicacio h3{font-size:1.4em;line-height:1.3;margin:0 0 .7em;padding-bottom:.25em;border-bottom:5px solid var(--t2)}
+.explicacio figure{margin:1.5rem 0}
+.explicacio figure .dibuix{margin:0;border:var(--g) solid var(--linia);padding:.9rem .5rem}
+.explicacio figure .dibuix>div{max-width:27rem!important}
+.explicacio figcaption{margin-top:.5rem;color:var(--tinta2);font-size:.95em;text-align:center}
+.exemple-pas{margin:1.5rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:7px solid var(--t1)}
+.exemple-pas ol{margin:.5rem 0;padding-left:1.5em}
+.exemple-pas li{margin:.45em 0;line-height:1.65}
+.explicacio .exemple-titol{margin:0;font-weight:600}
+.explicacio .exemple-final{margin:.6em 0 0;font-weight:700}
+.explicacio .compte{margin:1.5rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:7px solid var(--t4)}
+.parts{margin:1.1rem 0 1.6rem}
+.parts summary{cursor:pointer;min-height:2.75rem;display:inline-flex;align-items:center;gap:.5em;font-weight:700;color:var(--marca);list-style:none}
+.parts summary::-webkit-details-marker{display:none}
+.parts summary::before{content:"";width:.6em;height:.6em;border:solid currentColor;border-width:0 .16em .16em 0;transform:rotate(-45deg)}
+.parts[open] summary::before{transform:rotate(45deg)}
+.parts ol{margin:.2rem 0 0;padding-left:1.6em}
+.parts li a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--tinta)}
+.audio{margin:1.2rem 0;max-width:42rem}
+.audio p{margin:0 0 .4rem;font-weight:700}
+.audio audio{display:block;width:100%;margin-bottom:.7rem}
+
+/* Tota la targeta porta al tema */
+.tema.sencera,.resultats a{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--tinta);text-decoration:none;transition:transform .12s}
+.tema.sencera .nom{display:block;font-size:1.25em;line-height:1.35}
+.tema.sencera .de-que{display:block;margin-top:.25rem;color:var(--tinta2)}
+.resultats a>span:first-child,.tema.sencera>span:first-child{min-width:0}
+.entra{flex:none;display:inline-flex;align-items:center;gap:.35em;font-weight:800}
+.fletxa{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.tema.sencera:hover,.resultats a:hover,.tema.sencera:focus-visible,.resultats a:focus-visible{background:var(--t2);color:var(--tinta)}
+.tema.sencera:hover .de-que,.resultats a:hover small,.tema.sencera:focus-visible .de-que,.resultats a:focus-visible small{color:inherit}
+.tema.sencera:hover .nom,.tema.sencera:focus-visible .nom{text-decoration:underline}
+.tema.sencera:hover .fletxa,.resultats a:hover .fletxa,.tema.sencera:focus-visible .fletxa,.resultats a:focus-visible .fletxa{transform:translateX(5px)}
+.tema.sencera:focus-visible,.resultats a:focus-visible{outline:4px solid var(--marca);outline-offset:4px}
+.tema.sencera:active,.resultats a:active{transform:translateY(2px)}
+
+/* Final del test */
+.signe{flex:none;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.resultat-test{text-align:left;margin-top:2.2rem}
+.resultat-test h3{font-size:1.3em;margin:0}
+.repas li{min-width:0;overflow-wrap:break-word}
+.repas .linia>*{min-width:0}
+.repas .dequin{margin:0 0 .55rem}
+.resultat-test .repas li{padding:1rem 1.15rem 1.15rem}
+.repas .p-repas{font-weight:700;font-size:1.06em;margin:0 0 .6rem}
+.repas .linia{display:flex;align-items:flex-start;gap:.65em;margin:.5rem 0 0;padding:.5em .8em;border-radius:12px}
+.repas .linia small{display:block;font-size:.88em;font-weight:500}
+.repas .linia .r{font-weight:700}
+.repas .seva{background:#e6e4ea;color:#4b4757}
+.repas .bona{background:var(--be);color:var(--be-t)}
+.repas .perque{margin:.8rem 0 0}
+:root[data-tema=fosc] .repas .seva{background:#45415a;color:#e2deec}
+@media (prefers-color-scheme:dark){:root:not([data-tema=clar]) .repas .seva{background:#45415a;color:#e2deec}}
+
+/* Unir i ordenar */
+.ajuda-practica{margin:.3rem 0 .8rem;color:var(--tinta2)}
+.peca{display:flex;align-items:center;justify-content:space-between;gap:.6em;width:100%;min-height:3.1rem;padding:.5em .8em;text-align:left;background:var(--paper);color:var(--tinta);border:var(--g) solid var(--linia);border-radius:14px;box-shadow:inset 0 -4px 0 var(--plana);font:600 1em/1.4 Lexend,Verdana,sans-serif;letter-spacing:inherit;word-spacing:inherit;cursor:pointer;touch-action:manipulation}
+:root[data-tema=fosc] .peca{border-color:var(--vora)}
+@media (prefers-color-scheme:dark){:root:not([data-tema=clar]) .peca{border-color:var(--vora)}}
+.peca .que{min-width:min-content;overflow-wrap:break-word}
+.peca[aria-disabled]{cursor:default}
+.peca:not([aria-disabled]):hover{background:var(--t1)}
+.peca.triada,.peca.triada:hover{background:var(--groc);color:#241539;outline:4px solid var(--marca);outline-offset:2px}
+.peca.be{background:var(--be);color:var(--be-t);border-color:var(--cuc-fosc)}
+.peca.mal{background:#e6e4ea;color:#4b4757;border-style:dashed}
+:root[data-tema=fosc] .peca.mal{background:#45415a;color:#e2deec}
+@media (prefers-color-scheme:dark){:root:not([data-tema=clar]) .peca.mal{background:#45415a;color:#e2deec}}
+.uneix{position:relative;display:grid;grid-template-columns:minmax(min-content,1fr) clamp(2.2rem,14%,7rem) minmax(min-content,1fr);gap:.6rem 0;margin:.4rem 0 1rem}
+.uneix ul{display:contents;list-style:none}
+.uneix li{min-width:0;display:flex}
+.fils-uneix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fils-uneix path{fill:none;stroke:var(--tinta);stroke-width:4;stroke-linecap:round}
+.fils-uneix path.mal{stroke:var(--tinta2);stroke-dasharray:2 9}
+.marca-parella{flex:none;width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:50%}
+.peca.unida:not(.be):not(.mal) .marca-parella{background:var(--groc);color:#241539;border:2px solid var(--linia);font-size:.95em}
+.uneix li:nth-child(n) .peca{height:100%}
+/* Si una paraula no hi cap sencera (ho mira el programa), una columna sota l'altra */
+.uneix.apilada.apilada{grid-template-columns:minmax(0,1fr)}
+.uneix.apilada li{grid-column:1!important;grid-row:auto!important}
+.uneix.apilada ul:nth-of-type(2) li:first-child{margin-top:1.4rem}
+.uneix.apilada .fils-uneix{display:none}
+.uneix.apilada .peca{flex-wrap:wrap}.uneix.apilada .peca .que{flex:1 1 0;min-width:min-content;max-width:100%}
+.meu-ordre{list-style:none;counter-reset:lloc;margin:.3rem 0 .9rem;padding:0;display:grid;gap:.5rem}
+.meu-ordre li{counter-increment:lloc;display:flex;align-items:center;gap:.7rem;min-height:3.1rem}
+.meu-ordre li::before{content:counter(lloc);flex:none;width:2rem;text-align:center;font-weight:800;font-size:1.1em}
+.meu-ordre .buit-ordre::after{content:"";flex:1;height:3.1rem;border:2.5px dashed var(--vora);border-radius:14px}
+.peces-ordre{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem;padding-top:.9rem;border-top:2px solid var(--vora)}
+.peces-ordre .peca{width:auto;max-width:100%}
+.clau-practica{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:.7rem 0 .2rem}
+.clau-practica[hidden]{display:none}
+.clau-practica span{display:inline-flex;align-items:center;gap:.4em}
+.peca .mot{margin-left:auto;font-size:.88em;white-space:nowrap}
+.opcio .nota{display:inline-flex;align-items:center;gap:.35em}
+.explica h3 .signe{vertical-align:-.25em;margin-right:.35em}
+.peu-practica{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:.2rem 0 .6rem}
+.estat-practica{margin:0;min-height:1.6em;font-weight:700;flex:1 1 12rem}
+@media (max-width:480px){.entra>span{display:none}.entra .fletxa{width:1.8rem;height:1.8rem}.peca{padding:.45em .55em;gap:.35em}.marca-parella{width:1.5em;height:1.5em}}
+@media print{.ajuda-practica,.clau-practica,.peu-practica,.uneix,.meu-ordre,.peces-ordre{display:none!important}.relaciona[hidden]{display:grid!important}}
+@media (prefers-reduced-motion:reduce){.fletxa,.tema.sencera,.resultats a{transition:none}}
+
+/* Vídeos: dins de l'explicació i per al professorat */
+.video-expli{margin:1.6rem 0;max-width:22rem}
+.video-expli .video,.video-classe .video{height:auto}
+.video-obert iframe{display:block;width:min(100%,20rem);aspect-ratio:9/16;border:var(--g) solid var(--linia);border-radius:16px;background:#000}
+.video-obert.llarg iframe{width:100%;aspect-ratio:16/9}
+.peu-obert{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:.8rem 0 0}
+.peu-obert a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--tinta)}
+.videos-classe{margin-top:2.5rem}
+.videos-classe>h3{margin:1.6rem 0 .8rem;font-size:1.25em}
+.grups .llista-classe,.llista-classe{grid-template-columns:minmax(0,1fr);list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:1.8rem}
+.grups .llista-classe{padding:.5rem}
+.video-classe{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:.4rem 1.4rem;align-items:start;padding-bottom:1.6rem;border-bottom:2px solid var(--vora)}
+.video-classe h4{margin:0;font-size:1.15em;line-height:1.35}
+.video-classe p{margin:.4rem 0 0}
+.video-classe .on{color:var(--tinta2)}
+.video-classe .botons{margin-top:.9rem}
+.estat-copia{min-height:1.6em;margin:.6rem 0 0;color:var(--tinta2)}
+@media (max-width:640px){.video-classe{grid-template-columns:minmax(0,1fr);gap:.9rem}.video-expli,.video-classe .video{max-width:none}}
+
+/* al mòbil, l'enunciat al costat del número i els punts a sota, a la mateixa vora */
+@media (max-width:600px){.q .cap .enunciat{flex:1 1 0;min-width:0}.q:not(.full-paper *) .cap .punts{flex:0 0 100%}}
+.junt{display:inline-block;max-width:100%}
+
+.adreca{margin:1.8rem 0 .4rem}
+
+/* Tipus de lletra triat a «Lectura». Andika (SIL, llicència OFL al costat): només es baixa si es tria. */
+@font-face{font-family:Andika;src:url(../fonts/Andika-Regular.woff2) format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:Andika;src:url(../fonts/Andika-Bold.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@media screen{:root[data-lletra=andika] *{font-family:Andika,Lexend,Verdana,sans-serif!important}}
+.mostra-lletra{height:1.5em;width:auto;margin-left:.5em;vertical-align:-.4em;fill:currentColor}
+/* Al mòbil, el botó va a sota: així la pregunta del cercador es llegeix sencera amb qualsevol lletra */
+@media (max-width:30rem){.cercador{flex-wrap:wrap}.cercador input{flex:1 1 100%}.cercador .boto{flex:1 1 100%}}
